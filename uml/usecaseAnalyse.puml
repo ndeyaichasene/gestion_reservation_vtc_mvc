@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam monochrome true
+skinparam shadowing false
+
+actor Passager
+actor Chauffeur
+actor "Système GPS /\nCartographie" as GPS
+actor "Système Bancaire" as Banque
+
+rectangle "Système de Réservation VTC" {
+
+    usecase "Commander une course" as UC1
+    usecase "Accepter une course" as UC2
+    usecase "Démarrer une course" as UC3
+    usecase "Terminer une course" as UC4
+    usecase "Payer une course" as UC5
+    usecase "Consulter\nl'historique" as UC6
+    usecase "Consulter les\ngains journaliers" as UC7
+    usecase "Évaluer le chauffeur" as UC8
+
+    usecase "Calculer l'itinéraire" as UC9
+    usecase "Estimer le prix" as UC10
+}
+
+' Acteurs principaux
+Passager --> UC1
+Passager --> UC5
+Passager --> UC6
+Passager --> UC8
+
+Chauffeur --> UC2
+Chauffeur --> UC3
+Chauffeur --> UC4
+Chauffeur --> UC7
+
+' Acteurs secondaires
+GPS --> UC9
+GPS --> UC10
+Banque --> UC5
+
+' Relations
+UC1 ..> UC9 : <<include>>
+UC1 ..> UC10 : <<include>>
+UC5 ..> UC8 : <<extend>>
+
+@enduml

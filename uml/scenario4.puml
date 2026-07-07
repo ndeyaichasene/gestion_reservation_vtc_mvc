@@ -1,0 +1,54 @@
+@startuml
+title Scénario 4 : Payer une course
+
+actor Passager
+
+control "index.php\nFront Controller" as FC
+control "PaiementController" as C
+control "Validator" as Val
+entity "PaiementModel" as M
+collections "TabGlobal" as TG
+participant "Système Bancaire" as Banque
+boundary "PaiementView" as V
+
+Passager -> FC : action=payerCourse
+
+FC -> C : payerCourse()
+
+C -> Val : validerPaiement()
+
+alt Paiement invalide
+
+Val --> C : erreurs
+
+C -> V : afficherErreurs()
+
+V --> Passager : Liste des erreurs
+
+else Paiement valide
+
+Val --> C : OK
+
+C -> Banque : effectuerPaiement()
+
+Banque --> C : paiement accepté
+
+C -> M : enregistrerPaiement()
+
+M -> TG : ajouterPaiement()
+
+TG --> M : OK
+
+M --> C : paiement enregistré
+
+C -> V : afficherRecu()
+
+V --> Passager : Reçu numérique
+
+C -> V : demanderEvaluation()
+
+V --> Passager : Formulaire d'évaluation
+
+end
+
+@enduml

@@ -1,0 +1,55 @@
+@startuml
+title Scénario 2 : Accepter une course
+
+actor Chauffeur
+
+control "index.php\nFront Controller" as FC
+control "CourseController" as C
+entity "CourseModel" as M
+collections "TabGlobal" as TG
+control "NotificationService" as N
+boundary "CourseView" as V
+
+Chauffeur -> FC : action=accepterCourse
+
+FC -> C : accepterCourse()
+
+C -> M : rechercherCourse()
+
+M -> TG : consulterCourses()
+
+TG --> M : listeCourses
+
+loop Parcourir les courses
+
+M -> M : vérifierStatut()
+
+end
+
+alt Course disponible
+
+M -> TG : affecterChauffeur()
+
+TG --> M : OK
+
+M --> C : course acceptée
+
+C -> N : notifierPassager()
+
+N --> C : notification envoyée
+
+C -> V : afficherConfirmation()
+
+V --> Chauffeur : Confirmation
+
+else Course indisponible
+
+M --> C : indisponible
+
+C -> V : afficherMessage()
+
+V --> Chauffeur : Message d'erreur
+
+end
+
+@enduml

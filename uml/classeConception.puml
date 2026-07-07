@@ -1,0 +1,80 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class Passager{
+
+numero
+nom
+prenom
+telephone
+email
+
+}
+
+class Chauffeur{
+
+numero
+nom
+prenom
+telephone
+statut
+
+}
+
+class Vehicule{
+
+immatriculation
+marque
+modele
+couleur
+
+}
+
+class Course{
+
+numero
+date
+depart
+destination
+distance
+prixEstime
+prixFinal
+statut
+
+}
+
+class Paiement{
+
+numero
+date
+montant
+modePaiement
+statut
+
+}
+
+class Evaluation{
+
+numero
+note
+commentaire
+date
+
+}
+
+Passager "1" -- "0..*" Course : commande
+
+Chauffeur "1" -- "0..*" Course : réalise
+
+Chauffeur "1" -- "1" Vehicule : conduit
+
+Course "1" -- "1" Paiement : donne lieu à
+
+Course "1" -- "0..1" Evaluation : reçoit
+
+Passager "1" -- "0..*" Evaluation : rédige
+
+@enduml

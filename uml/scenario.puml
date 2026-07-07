@@ -1,0 +1,53 @@
+@startuml
+
+actor Passager
+
+control "index.php\nFront Controller" as FC
+control "CourseController" as C
+control "Validator" as Val
+entity "CourseModel" as M
+collections "TabGlobal" as TG
+participant "GPS" as GPS
+boundary "CourseView" as V
+
+Passager -> FC : action=commanderCourse
+
+FC -> C : commanderCourse()
+
+C -> Val : validerCourse()
+
+alt Erreurs
+
+Val --> C : tableauErreurs
+
+C -> V : afficherErreurs()
+
+V --> Passager : erreurs
+
+else
+
+Val --> C : OK
+
+C -> GPS : calculerDistance()
+
+GPS --> C : distance
+
+C -> GPS : estimerPrix()
+
+GPS --> C : prix
+
+C -> M : ajouterCourse()
+
+M -> TG : enregistrerCourse()
+
+TG --> M : OK
+
+M --> C : succès
+
+C -> V : afficherConfirmation(prix)
+
+V --> Passager : confirmation
+
+end
+
+@enduml

@@ -1,0 +1,48 @@
+@startuml
+title Scénario 3 : Démarrer et Terminer une course
+
+actor Chauffeur
+
+control "index.php\nFront Controller" as FC
+control "CourseController" as C
+entity "CourseModel" as M
+collections "TabGlobal" as TG
+boundary "CourseView" as V
+
+== Démarrage ==
+
+Chauffeur -> FC : action=demarrerCourse
+
+FC -> C : demarrerCourse()
+
+C -> M : changerStatut("En cours")
+
+M -> TG : modifierCourse()
+
+TG --> M : OK
+
+M --> C : statut modifié
+
+C -> V : afficherConfirmation()
+
+V --> Chauffeur : Course démarrée
+
+== Fin ==
+
+Chauffeur -> FC : action=terminerCourse
+
+FC -> C : terminerCourse()
+
+C -> M : calculerMontantFinal()
+
+M -> TG : mettreAJourCourse()
+
+TG --> M : montantFinal
+
+M --> C : course terminée
+
+C -> V : afficherMontant()
+
+V --> Chauffeur : Montant calculé
+
+@enduml
